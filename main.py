@@ -44,6 +44,9 @@ def trim(a, k):
 
     return mean_remaining, greater_count, remaining[0], remaining[-1]
 
+def clamp_copy(a, low, high):
+
+    return [low if x < low else high if x > high else x for x in a]
 
 def print_list(values):
     if len(values) == 0:
@@ -74,7 +77,6 @@ def main(argv=None):
     values = args.values
     k = args.trim
 
-    
     if k < 0 or len(values) <= 2 * k:
         parser.error("invalid --trim")
 
@@ -87,7 +89,10 @@ def main(argv=None):
         greater_count,
     )
 
-    
+    if args.replace:
+        replaced = clamp_copy(values, low, high)
+        print_list(replaced)
+        print(format_number(sum(replaced) / len(replaced)))
 
     return 0
 
